@@ -1,9 +1,8 @@
-name: Deploy Jekyll site to Pages
+name: Deploy static site to GitHub Pages
 
 on:
   push:
-    branches: ["revamp"]  # or "main" if that's your default branch
-
+    branches: ["revamp"]
   workflow_dispatch:
 
 permissions:
@@ -18,26 +17,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.1' # Jekyll works with Ruby 3.x
-
-      - name: Install dependencies
+      - name: Stage static site artifact
         run: |
-          gem install bundler
-          bundle config set path 'vendor/bundle'
-          bundle install
+          mkdir -p _site
+          cp -r index.html projects.html blog.html posts css js assets robots.txt sitemap.xml .nojekyll _site/
 
-      - name: Build site with Jekyll
-        run: bundle exec jekyll build --baseurl ""
-
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site

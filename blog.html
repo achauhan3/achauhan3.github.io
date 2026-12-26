@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Abhishek Chauhan | Test Automation Field Notes</title>
+  <meta name="description" content="Practical tutorials, field notes, and lessons learned on Selenium, XPath, TestNG, Cucumber BDD, RestAssured, and CI/CD test automation by Abhishek Chauhan.">
+  <meta name="author" content="Abhishek Chauhan">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="canonical" href="https://achauhan3.github.io/blog.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog — Abhishek Chauhan">
+  <meta property="og:description" content="Practical notes on test automation: Selenium, XPath, Cucumber BDD, RestAssured, and framework architecture.">
+  <meta property="og:url" content="https://achauhan3.github.io/blog.html">
+  <meta property="og:site_name" content="Abhishek Chauhan">
+
+  <!-- Prevent flash of wrong theme before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/styles.css">
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0LSCT1NZ03"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0LSCT1NZ03', { 'anonymize_ip': true });
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Abhishek Chauhan — Home">
+        <span class="brand-mark" aria-hidden="true">AC</span>
+        <span class="brand-text">Abhishek Chauhan</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html#about">About</a>
+        <a class="nav-link" href="./index.html#skills">Skills</a>
+        <a class="nav-link" href="./projects.html">Projects</a>
+        <a class="nav-link is-active" href="./blog.html" aria-current="page">Blog</a>
+        <a class="nav-link" href="./index.html#social">Social</a>
+        <a class="nav-link" href="./index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Page Hero -->
+    <section class="hero" aria-labelledby="blog-hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow">Writing &amp; Field Notes</p>
+        <h1 id="blog-hero-title" class="hero-title" style="max-width: 18ch;">
+          Practical notes on <span class="text-gradient">test automation</span>
+        </h1>
+        <p class="hero-lead">
+          Tutorials, locator patterns, framework decisions, and lessons learned from building scalable UI and API automation suites with Java, Selenium, Cucumber BDD, RestAssured, and CI/CD.
+        </p>
+      </div>
+    </section>
+
+    <!-- Published / Featured Article -->
+    <section class="section" aria-labelledby="published-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Published</p>
+          <h2 id="published-heading" class="section-title">Featured Article</h2>
+          <p class="section-subtitle">Hands-on walkthroughs grounded in real automation frameworks.</p>
+        </div>
+
+        <article class="card card-featured card-hover post-card reveal">
+          <div class="card-header" style="margin-bottom: 0.25rem;">
+            <span class="badge badge-accent">Published</span>
+            <span class="muted" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.85rem; font-family: var(--font-mono); font-size: 0.78rem;">
+              <span style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                  <line x1="16" x2="16" y1="2" y2="6"></line>
+                  <line x1="8" x2="8" y1="2" y2="6"></line>
+                  <line x1="3" x2="21" y1="10" y2="10"></line>
+                </svg>
+                <time datetime="2025-08-30">August 30, 2025</time>
+              </span>
+              <span aria-hidden="true">&middot;</span>
+              <span style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                5 min read
+              </span>
+            </span>
+          </div>
+
+          <h3 class="card-title" style="font-size: clamp(1.35rem, 2.4vw, 1.7rem);">
+            <a href="./posts/selenium-xpath-basics.html">XPath Basics in Selenium — What Finally Clicked for Me</a>
+          </h3>
+
+          <p class="card-body" style="max-width: 72ch;">
+            A practical, beginner-friendly walkthrough of XPath in Selenium with examples, mistakes to avoid, and patterns I actually use. Why I moved past fragile absolute paths toward short, attribute-driven relative locators, dynamic functions, and DOM axes.
+          </p>
+
+          <ul class="tag-list" style="margin-top: 0.5rem;" aria-label="Article categories and tags">
+            <li class="tag">Selenium</li>
+            <li class="tag">XPath</li>
+            <li class="tag">Test Automation</li>
+            <li class="tag">Java</li>
+            <li class="tag">BDD</li>
+          </ul>
+
+          <div class="card-footer" style="margin-top: 0.85rem;">
+            <a class="btn btn-primary" href="./posts/selenium-xpath-basics.html">
+              Read article &rarr;
+            </a>
+            <span class="muted" style="font-family: var(--font-mono); font-size: 0.78rem;">Includes comparison table &amp; Java snippets</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Upcoming Notes / Draft Queue -->
+    <section class="section section-alt" aria-labelledby="upcoming-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Draft Queue</p>
+          <h2 id="upcoming-heading" class="section-title">Upcoming Notes</h2>
+          <p class="section-subtitle">Next articles being distilled from active repositories and hands-on automation sessions.</p>
+        </div>
+
+        <div class="grid grid-3 reveal">
+          <article class="card card-hover post-card">
+            <div class="card-header" style="margin-bottom: 0.25rem;">
+              <span class="badge badge-muted">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+                Planned
+              </span>
+            </div>
+            <h3 class="card-title">ThreadLocal DriverFactory in Selenium 4</h3>
+            <p class="card-body">
+              Isolating WebDriver sessions for parallel execution, managing browser options cleanly, and configuring headless CI flags from the bootcamp repo.
+            </p>
+            <div class="card-footer">
+              <ul class="tag-list" aria-label="Topic tags">
+                <li class="tag">Selenium 4</li>
+                <li class="tag">Java</li>
+                <li class="tag">CI/CD</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card card-hover post-card">
+            <div class="card-header" style="margin-bottom: 0.25rem;">
+              <span class="badge badge-muted">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+                Planned
+              </span>
+            </div>
+            <h3 class="card-title">Parallel TestNG + Cucumber BDD Runners</h3>
+            <p class="card-body">
+              Structuring feature files, lifecycle hooks, scenario context sharing, and thread-safe reporting so parallel BDD suites stay deterministic and maintainable.
+            </p>
+            <div class="card-footer">
+              <ul class="tag-list" aria-label="Topic tags">
+                <li class="tag">TestNG</li>
+                <li class="tag">Cucumber BDD</li>
+                <li class="tag">Reporting</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card card-hover post-card">
+            <div class="card-header" style="margin-bottom: 0.25rem;">
+              <span class="badge badge-muted">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+                Planned
+              </span>
+            </div>
+            <h3 class="card-title">RestAssured API Testing with Jackson POJOs</h3>
+            <p class="card-body">
+              Modeling strongly-typed requests and responses with Jackson, replacing brittle JSON string assertions, and combining API setup with UI checks in hybrid tests.
+            </p>
+            <div class="card-footer">
+              <ul class="tag-list" aria-label="Topic tags">
+                <li class="tag">RestAssured</li>
+                <li class="tag">Jackson</li>
+                <li class="tag">API Testing</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <aside class="callout callout-tip reveal" style="margin-top: 2.25rem;" aria-label="Live runnable code examples">
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 0.15rem; color: var(--accent);" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <div>
+              <p><strong>Want live runnable examples right now?</strong></p>
+              <p style="margin-top: 0.35rem;">
+                While these upcoming posts are being written, explore the working Selenium 4, TestNG, Cucumber BDD, and RestAssured implementations in
+                <a class="inline-link" href="https://github.com/achauhan3/demoqa-automation-bootcamp" target="_blank" rel="noopener noreferrer">achauhan3/demoqa-automation-bootcamp</a>
+                on GitHub.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./index.html">
+            <span class="brand-mark" aria-hidden="true">AC</span>
+            <span class="brand-text">Abhishek Chauhan</span>
+          </a>
+          <p>
+            Automation Test Engineer &amp; aspiring Test Automation Architect focused on Java, Selenium 4, Cucumber BDD, RestAssured, and CI/CD.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html#about">About</a></li>
+            <li><a href="./index.html#skills">Skills</a></li>
+            <li><a href="./projects.html">Projects</a></li>
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Featured Repos</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/achauhan3/demoqa-automation-bootcamp" target="_blank" rel="noopener noreferrer">demoqa-automation-bootcamp</a></li>
+            <li><a href="https://github.com/achauhan3/testautomationframework" target="_blank" rel="noopener noreferrer">testautomationframework</a></li>
+            <li><a href="https://github.com/achauhan3/tosca_sample" target="_blank" rel="noopener noreferrer">tosca_sample</a></li>
+            <li><a href="https://github.com/achauhan3/JavaBasics" target="_blank" rel="noopener noreferrer">JavaBasics</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/achauhan3" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/ascrocks/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="./posts/selenium-xpath-basics.html">Latest Post</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Abhishek Chauhan. Built cleanly for GitHub Pages.</p>
+        <a href="#main-content">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
