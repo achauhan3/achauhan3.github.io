@@ -1,0 +1,524 @@
+/* ==========================================================================
+   Abhishek Chauhan — Portfolio Interactive Script (Vanilla ES6+)
+   Zero dependencies · Progressive enhancement
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  // 1. Mark JS availability immediately so progressive reveals can animate.
+  const root = document.documentElement;
+  root.classList.add('js-enabled');
+
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Helpers
+  const storage = {
+    get(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (_) {
+        return null;
+      }
+    },
+    set(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (_) {
+        // Ignore storage quota or privacy-mode errors.
+      }
+    }
+  };
+
+  let toastTimer = null;
+  function showToast(message) {
+    let toast = document.getElementById('toast') || document.querySelector('.toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toast.classList.remove('is-visible');
+    }, 2000);
+  }
+
+  // 2. Theme Toggle (default: 'dark')
+  function applyTheme(theme) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      const label = next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-pressed', String(next === 'light'));
+      btn.dataset.themeState = next;
+    });
+  }
+
+  const savedTheme = storage.get('theme');
+  applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+  function initThemeToggle() {
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        storage.set('theme', next);
+      });
+    });
+  }
+
+  // 3. Sticky Header Scroll State
+  function initHeaderScroll() {
+    const header = document.querySelector('[data-header]');
+    if (!header) return;
+
+    const update = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  // 4. Mobile Nav Toggle
+  function initMobileNav() {
+    const nav = document.getElementById('site-nav');
+    const toggle = document.querySelector('.nav-toggle');
+    if (!nav || !toggle) return;
+
+    const setOpen = (isOpen) => {
+      nav.classList.toggle('is-open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    };
+
+    setOpen(false);
+
+    toggle.addEventListener('click', () => {
+      setOpen(!nav.classList.contains('is-open'));
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window.addEventListener(
+      'resize',
+      () => {
+        if (window.innerWidth > 820 && nav.classList.contains('is-open')) {
+          setOpen(false);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // 5. Code Window Tabs (supports multiple independent instances)
+  function initCodeTabs() {
+    document.querySelectorAll('.code-window').forEach((win) => {
+      const tabs = Array.from(win.querySelectorAll('.code-tab[data-tab]'));
+      const panels = Array.from(win.querySelectorAll('.code-panel[data-panel]'));
+      if (tabs.length === 0 || panels.length === 0) return;
+
+      const activate = (targetTab, focusTab = false) => {
+        const key = targetTab.dataset.tab;
+        tabs.forEach((tab) => {
+          const isSelected = tab === targetTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== key;
+        });
+        if (focusTab) targetTab.focus();
+      };
+
+      const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+      activate(initial, false);
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(tab, false));
+
+        tab.addEventListener('keydown', (event) => {
+          let nextIndex = -1;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
+
+          if (nextIndex !== -1) {
+            event.preventDefault();
+            activate(tabs[nextIndex], true);
+          }
+        });
+      });
+    });
+  }
+
+  // 6. Copy to Clipboard
+  async function writeClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // Fallback below
+      }
+    }
+
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function resolveCopyText(btn) {
+    if (btn.dataset.copyTarget) {
+      const target = document.querySelector(btn.dataset.copyTarget);
+      if (target) return target.innerText || target.textContent || '';
+    }
+
+    const codeWindow = btn.closest('.code-window');
+    if (codeWindow) {
+      const visiblePanel = codeWindow.querySelector('.code-panel:not([hidden])');
+      const codeEl = visiblePanel
+        ? visiblePanel.querySelector('code') || visiblePanel
+        : codeWindow.querySelector('code');
+      if (codeEl) return codeEl.innerText || codeEl.textContent || '';
+    }
+
+    const pre = btn.closest('pre');
+    if (pre) {
+      const codeEl = pre.querySelector('code');
+      return (codeEl ? codeEl.innerText || codeEl.textContent : pre.innerText) || '';
+    }
+
+    if (btn.dataset.copyText) return btn.dataset.copyText;
+    return '';
+  }
+
+  function initCopyButtons() {
+    document.addEventListener('click', async (event) => {
+      const btn = event.target.closest('.copy-btn, .copy-inline-btn');
+      if (!btn) return;
+
+      const text = resolveCopyText(btn).trim();
+      if (!text) return;
+
+      const ok = await writeClipboard(text);
+      if (!ok) {
+        showToast('Copy failed — please copy manually');
+        return;
+      }
+
+      showToast('Copied to clipboard');
+
+      if (!btn.dataset.originalHtml) {
+        btn.dataset.originalHtml = btn.innerHTML;
+      }
+      window.clearTimeout(btn._copyTimer);
+      btn.classList.add('is-copied');
+      btn.textContent = 'Copied!';
+
+      btn._copyTimer = window.setTimeout(() => {
+        btn.classList.remove('is-copied');
+        btn.innerHTML = btn.dataset.originalHtml;
+      }, 1800);
+    });
+  }
+
+  // 7. Project Filtering & Live Search
+  function initProjectFilters() {
+    const cards = Array.from(document.querySelectorAll('.project-card[data-category]'));
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+    const searchInput = document.querySelector('.search-input[data-project-search]');
+    const countEl = document.querySelector('[data-project-count]');
+    const emptyEl = document.querySelector('[data-empty-state]');
+
+    if (cards.length === 0) return;
+
+    let activeFilter = 'all';
+    const initialBtn = filterBtns.find((b) => b.getAttribute('aria-pressed') === 'true');
+    if (initialBtn) activeFilter = initialBtn.dataset.filter || 'all';
+
+    const applyFilter = () => {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const categories = (card.dataset.category || '')
+          .toLowerCase()
+          .split(/\s+/)
+          .filter(Boolean);
+        const matchesCat = activeFilter === 'all' || categories.includes(activeFilter.toLowerCase());
+        const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+        const show = matchesCat && matchesQuery;
+
+        card.classList.toggle('is-hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = String(visibleCount);
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visibleCount > 0;
+      }
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'all';
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+
+    applyFilter();
+  }
+
+  // 8. Scroll Reveal with Safety Fallback
+  function initScrollReveal() {
+    const items = Array.from(document.querySelectorAll('.reveal'));
+    if (items.length === 0) return;
+
+    const showAll = () => items.forEach((el) => el.classList.add('is-visible'));
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      showAll();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    items.forEach((el) => observer.observe(el));
+
+    // Guarantee elements already in or near the viewport become visible even if observer stalls.
+    window.setTimeout(() => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      items.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 60) {
+          el.classList.add('is-visible');
+          observer.unobserve(el);
+        }
+      });
+    }, 1500);
+  }
+
+  // 9. Reading Progress Bar
+  function initReadingProgress() {
+    const bar = document.getElementById('reading-progress');
+    if (!bar) return;
+
+    const target = document.querySelector('.article-content');
+
+    const update = () => {
+      let progress = 0;
+      if (target) {
+        const rect = target.getBoundingClientRect();
+        const scrollable = Math.max(target.offsetHeight - window.innerHeight * 0.6, 1);
+        const passed = Math.min(Math.max(-rect.top + window.innerHeight * 0.2, 0), scrollable);
+        progress = (passed / scrollable) * 100;
+      } else {
+        const scrollable = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        progress = (window.scrollY / scrollable) * 100;
+      }
+      bar.style.width = `${Math.min(Math.max(progress, 0), 100).toFixed(2)}%`;
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+  }
+
+  // 10. Back to Top Button
+  function initBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+
+    const update = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 420);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      });
+    });
+  }
+
+  // 11. Dynamic Footer Year
+  function initFooterYear() {
+    const year = String(new Date().getFullYear());
+    document.querySelectorAll('[data-year]').forEach((el) => {
+      el.textContent = year;
+    });
+  }
+
+  // 12. Subtle GitHub Stats Hydration (6h cache, non-blocking)
+  async function initGitHubStats() {
+    const statEls = document.querySelectorAll('[data-gh-stat]');
+    if (statEls.length === 0) return;
+
+    const CACHE_KEY = 'gh_profile_v1';
+    const TTL_MS = 6 * 60 * 60 * 1000;
+
+    const applyStats = (data) => {
+      if (!data || typeof data !== 'object') return;
+      statEls.forEach((el) => {
+        const key = el.dataset.ghStat;
+        if (key === 'repos' && Number.isFinite(data.public_repos)) {
+          el.textContent = String(data.public_repos);
+        } else if (key === 'followers' && Number.isFinite(data.followers)) {
+          el.textContent = String(data.followers);
+        }
+      });
+    };
+
+    try {
+      const raw = storage.get(CACHE_KEY);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (cached && cached.ts && Date.now() - cached.ts < TTL_MS && cached.data) {
+          applyStats(cached.data);
+          return;
+        }
+      }
+    } catch (_) {
+      // Malformed cache; proceed to fetch.
+    }
+
+    if (typeof window.fetch !== 'function') return;
+
+    try {
+      const response = await window.fetch('https://api.github.com/users/achauhan3', {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!response.ok) return;
+      const profile = await response.json();
+      const subset = {
+        public_repos: profile.public_repos,
+        followers: profile.followers
+      };
+      storage.set(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: subset }));
+      applyStats(subset);
+    } catch (_) {
+      // Silently retain accurate static fallback values already rendered in HTML.
+    }
+  }
+
+  // 13. Active TOC Highlighting
+  function initActiveToc() {
+    const tocLinks = Array.from(document.querySelectorAll('.article-toc a[href^="#"]'));
+    if (tocLinks.length === 0 || !('IntersectionObserver' in window)) return;
+
+    const linkById = new Map();
+    const sections = [];
+
+    tocLinks.forEach((link) => {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      const target = document.getElementById(id);
+      if (target) {
+        linkById.set(id, link);
+        sections.push(target);
+      }
+    });
+
+    if (sections.length === 0) return;
+
+    const setActive = (id) => {
+      tocLinks.forEach((link) => {
+        link.classList.toggle('is-active', link === linkById.get(id));
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-80px 0px -65% 0px', threshold: [0, 0.25, 1] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  // Bootstrap
+  function init() {
+    initThemeToggle();
+    initHeaderScroll();
+    initMobileNav();
+    initCodeTabs();
+    initCopyButtons();
+    initProjectFilters();
+    initScrollReveal();
+    initReadingProgress();
+    initBackToTop();
+    initFooterYear();
+    initGitHubStats();
+    initActiveToc();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

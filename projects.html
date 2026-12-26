@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects &amp; Bootcamp | Abhishek Chauhan</title>
+  <meta name="description" content="Explore Abhishek Chauhan's open-source test automation repositories, modular Java/Selenium frameworks, RestAssured API suites, Tricentis Tosca samples, and the 5-day DemoQA Automation Bootcamp.">
+  <meta name="author" content="Abhishek Chauhan">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="canonical" href="https://achauhan3.github.io/projects.html">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects &amp; Bootcamp | Abhishek Chauhan">
+  <meta property="og:description" content="Real QA automation repositories: Java 17, Selenium 4, TestNG, Cucumber BDD, RestAssured, CI/CD pipelines, Tricentis Tosca, and the 5-day DemoQA Automation Bootcamp.">
+  <meta property="og:url" content="https://achauhan3.github.io/projects.html">
+  <meta property="og:site_name" content="Abhishek Chauhan">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/34807401?v=4">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Projects &amp; Bootcamp | Abhishek Chauhan">
+  <meta name="twitter:description" content="Open-source test automation frameworks, API suites, CI/CD pipelines, and the 5-day DemoQA Automation Bootcamp.">
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/34807401?v=4">
+
+  <!-- Pre-paint Theme Initialization -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/styles.css">
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0LSCT1NZ03"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-0LSCT1NZ03', { 'anonymize_ip': true });
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shared Header -->
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Abhishek Chauhan — Home">
+        <span class="brand-mark" aria-hidden="true">AC</span>
+        <span class="brand-text">Abhishek Chauhan</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html#about">About</a>
+        <a class="nav-link" href="./index.html#skills">Skills</a>
+        <a class="nav-link is-active" href="./projects.html" aria-current="page">Projects</a>
+        <a class="nav-link" href="./blog.html">Blog</a>
+        <a class="nav-link" href="./index.html#social">Social</a>
+        <a class="nav-link" href="./index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Compact Hero / Page Header -->
+    <section class="hero" aria-labelledby="projects-hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">Portfolio &amp; Repositories</p>
+          <h1 id="projects-hero-title" class="hero-title">
+            Projects built for <span class="text-gradient">real QA workflows</span>
+          </h1>
+          <p class="hero-lead">
+            Open-source repositories focused on maintainable automation frameworks, API test suites,
+            CI/CD pipelines, foundational scripting practice, and hands-on teaching resources.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#bootcamp">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              <span>Explore 5-Day Bootcamp</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/achauhan3" target="_blank" rel="noopener noreferrer">
+              <span>View GitHub Profile</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repositories Filter & Grid -->
+    <section class="section" id="repositories" aria-labelledby="repositories-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="eyebrow">GitHub Showcase</p>
+            <h2 id="repositories-heading" class="section-title">All Repositories</h2>
+            <p class="section-subtitle">Filter by stack or search across repository names, tools, and descriptions.</p>
+          </div>
+          <span class="badge badge-muted" aria-live="polite">
+            Showing&nbsp;<span data-project-count>8</span>&nbsp;of 8 projects
+          </span>
+        </div>
+
+        <!-- Interactive Filter Bar -->
+        <div class="filter-bar">
+          <div role="group" aria-label="Filter repositories by category" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="java" aria-pressed="false">Java</button>
+            <button class="filter-btn" type="button" data-filter="ui" aria-pressed="false">UI / Web</button>
+            <button class="filter-btn" type="button" data-filter="api" aria-pressed="false">API</button>
+            <button class="filter-btn" type="button" data-filter="bdd" aria-pressed="false">BDD</button>
+            <button class="filter-btn" type="button" data-filter="ci-cd" aria-pressed="false">CI/CD</button>
+            <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI / ML</button>
+            <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python</button>
+          </div>
+
+          <input type="search" class="search-input" placeholder="Search repositories..." aria-label="Search repositories" data-project-search>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="grid grid-2">
+          <!-- 1. demoqa-automation-bootcamp (Flagship) -->
+          <article class="card card-hover card-featured project-card" data-category="java ui bdd api ci-cd">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:flex-end;">
+                <span class="badge badge-accent">Flagship</span>
+                <span class="badge badge-blue">Java 17</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/demoqa-automation-bootcamp" target="_blank" rel="noopener noreferrer">demoqa-automation-bootcamp</a>
+              </h3>
+              <p class="muted" style="font-size:0.82rem;margin-top:0.25rem;">Updated Dec 2026 &middot; 5-Day (10-hour) Bootcamp</p>
+              <p class="card-body">
+                Hands-on Test Automation Bootcamp targeting <code>demoqa.com</code>. Includes
+                <code>ConfigReader.java</code>, <code>DriverFactory.java</code> (<code>ThreadLocal&lt;WebDriver&gt;</code>
+                + headless CI flags), <code>BasePage</code>/<code>LoginPage</code>/<code>TextBoxPage</code>,
+                <code>UserCredentials</code>/<code>AddListOfBooksRequest</code> POJOs,
+                <code>ScreenshotHelper.java</code>, <code>TestRunner.java</code>,
+                <code>login.feature</code> &amp; <code>textbox.feature</code>,
+                <code>testng.xml</code>, and <code>testng-day5-api.xml</code>.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Java 17+</li>
+              <li class="tag">Maven 3.8+</li>
+              <li class="tag">Selenium 4.27.0</li>
+              <li class="tag">TestNG 7.10.2</li>
+              <li class="tag">Cucumber 7.20.1</li>
+              <li class="tag">RestAssured 5.5.0</li>
+              <li class="tag">Jackson 2.18.2</li>
+              <li class="tag">SLF4J / Logback</li>
+              <li class="tag">GitHub Actions</li>
+              <li class="tag">Jenkinsfile</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/demoqa-automation-bootcamp" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+              <a class="btn btn-secondary btn-sm" href="#bootcamp">
+                <span>Bootcamp Syllabus</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="m19 12-7 7-7-7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. testautomationframework -->
+          <article class="card card-hover project-card" data-category="java ui bdd api">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <span class="badge">Java</span>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/testautomationframework" target="_blank" rel="noopener noreferrer">testautomationframework</a>
+              </h3>
+              <p class="card-body">
+                Modular Java automation framework combining Selenium WebDriver, TestNG 7.8,
+                Cucumber 7.13, RestAssured 5.3, WebDriverManager, and the Maven Surefire plugin
+                for unified UI and API test execution.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Java</li>
+              <li class="tag">Selenium WebDriver</li>
+              <li class="tag">TestNG 7.8</li>
+              <li class="tag">Cucumber 7.13</li>
+              <li class="tag">RestAssured 5.3</li>
+              <li class="tag">WebDriverManager</li>
+              <li class="tag">Maven Surefire</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/testautomationframework" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. tosca_sample -->
+          <article class="card card-hover project-card" data-category="ui">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+                  <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+                  <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+                  <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+                </svg>
+              </div>
+              <span class="badge">Tricentis Tosca</span>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/tosca_sample" target="_blank" rel="noopener noreferrer">tosca_sample</a>
+              </h3>
+              <p class="card-body">
+                Sample Tricentis Tosca artifacts including <code>Module_Webshop.tsu</code>,
+                <code>Standard Modules.tsu</code>, and <code>Test script.tsu</code> demonstrating
+                codeless and model-based test automation.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Tricentis Tosca</li>
+              <li class="tag">Model-Based Testing</li>
+              <li class="tag">Web UI</li>
+              <li class="tag">.tsu Artifacts</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/tosca_sample" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. JavaBasics -->
+          <article class="card card-hover project-card" data-category="java">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <span class="badge">Java</span>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/JavaBasics" target="_blank" rel="noopener noreferrer">JavaBasics</a>
+              </h3>
+              <p class="card-body">
+                Core Java tutorial and foundational examples supporting test automation engineering
+                and object-oriented problem solving.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Java</li>
+              <li class="tag">Core Fundamentals</li>
+              <li class="tag">OOP Examples</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/JavaBasics" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. learnML -->
+          <article class="card card-hover project-card" data-category="ai python">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path>
+                  <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path>
+                  <path d="M12 5v13"></path>
+                </svg>
+              </div>
+              <span class="badge badge-amber">Exploration</span>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/learnML" target="_blank" rel="noopener noreferrer">learnML</a>
+              </h3>
+              <p class="card-body">
+                Machine learning study notes tied to exploring AI-powered testing workflows and
+                self-healing automation concepts.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Machine Learning</li>
+              <li class="tag">Python</li>
+              <li class="tag">AI in Testing</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/learnML" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. pythonlib -->
+          <article class="card card-hover project-card" data-category="python">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 17l6-6-6-6"></path>
+                  <line x1="12" x2="20" y1="19" y2="19"></line>
+                </svg>
+              </div>
+              <span class="badge">Python</span>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/pythonlib" target="_blank" rel="noopener noreferrer">pythonlib</a>
+              </h3>
+              <p class="card-body">
+                Python library practice and utility scripting repository covering reusable helpers
+                and everyday automation support scripts.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Python</li>
+              <li class="tag">Utilities</li>
+              <li class="tag">Scripting</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/pythonlib" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. Selenium -->
+          <article class="card card-hover project-card" data-category="java ui">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                  <line x1="8" x2="16" y1="21" y2="21"></line>
+                  <line x1="12" x2="12" y1="17" y2="21"></line>
+                </svg>
+              </div>
+              <span class="badge">Java</span>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/Selenium" target="_blank" rel="noopener noreferrer">Selenium</a>
+              </h3>
+              <p class="card-body">
+                Foundational Selenium WebDriver Java practice scripts and examples covering core
+                browser interactions and web UI testing basics.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Java</li>
+              <li class="tag">Selenium WebDriver</li>
+              <li class="tag">UI Automation</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/Selenium" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 8. achauhan3.github.io -->
+          <article class="card card-hover project-card" data-category="ci-cd">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  <path d="M2 12h20"></path>
+                </svg>
+              </div>
+              <span class="badge">HTML/CSS/JS</span>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/achauhan3.github.io" target="_blank" rel="noopener noreferrer">achauhan3.github.io</a>
+              </h3>
+              <p class="card-body">
+                This personal engineering portfolio, blog, and GitHub Pages deployment pipeline
+                built with semantic HTML5, modern CSS, and vanilla JavaScript.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS3</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">GitHub Pages</li>
+              <li class="tag">CI/CD</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/achauhan3.github.io" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" data-empty-state hidden>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:0 auto 0.85rem;">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <h3>No matching repositories</h3>
+          <p class="muted" style="margin-top:0.35rem;">Try clearing your search query or selecting a different category filter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Bootcamp Spotlight Section -->
+    <section class="section section-alt" id="bootcamp" aria-labelledby="bootcamp-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Flagship Open-Source Curriculum</p>
+          <h2 id="bootcamp-heading" class="section-title">DemoQA Automation <span class="text-gradient">Bootcamp</span></h2>
+          <p class="section-subtitle">
+            A 5-Day (10-hour) hands-on Test Automation Bootcamp targeting
+            <a class="inline-link" href="https://demoqa.com/" target="_blank" rel="noopener noreferrer">demoqa.com</a>
+            &mdash; built with Java 17+, Maven 3.8+, Selenium 4.27.0, TestNG 7.10.2, Cucumber BDD 7.20.1,
+            RestAssured 5.5.0, Jackson 2.18.2, SLF4J/Logback, GitHub Actions, and Jenkinsfile.
+          </p>
+        </div>
+
+        <!-- Quickstart & Repository Structure -->
+        <div class="grid grid-2" style="margin-bottom:2.25rem;align-items:stretch;">
+          <!-- Quickstart Code Window -->
+          <div class="code-window reveal">
+            <div class="code-window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="code-window-title">quickstart.sh</span>
+              <button class="copy-btn" type="button" aria-label="Copy quickstart commands">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre class="code-block"><code><span class="syntax-fn">git</span> clone <span class="syntax-str">https://github.com/achauhan3/demoqa-automation-bootcamp.git</span>
+<span class="syntax-kw">cd</span> demoqa-automation-bootcamp
+<span class="syntax-fn">mvn</span> test-compile</code></pre>
+          </div>
+
+          <!-- Repository Architecture Highlights -->
+          <div class="card reveal">
+            <h3 class="card-title">Repository Highlights</h3>
+            <p class="card-body" style="margin-bottom:0.85rem;">Real components and suite configs inside the repo:</p>
+            <ul class="check-list">
+              <li><code>ConfigReader.java</code> &amp; <code>DriverFactory.java</code> (<code>ThreadLocal&lt;WebDriver&gt;</code> + headless CI flags)</li>
+              <li>Page Objects: <code>BasePage</code>, <code>LoginPage</code>, and <code>TextBoxPage</code></li>
+              <li>API POJOs: <code>UserCredentials</code> and <code>AddListOfBooksRequest</code></li>
+              <li>Helpers &amp; Runners: <code>ScreenshotHelper.java</code> and <code>TestRunner.java</code></li>
+              <li>Features &amp; Suites: <code>login.feature</code>, <code>textbox.feature</code>, <code>testng.xml</code>, and <code>testng-day5-api.xml</code></li>
+              <li>CI/CD: GitHub Actions workflow &amp; <code>Jenkinsfile</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5-Day Curriculum Grid -->
+        <h3 class="card-title" style="margin-bottom:1rem;font-size:1.25rem;">5-Day Curriculum Breakdown</h3>
+        <div class="curriculum-grid reveal">
+          <article class="curriculum-day">
+            <span class="day-badge">Day 1 &middot; Slides 6&ndash;20</span>
+            <h4 class="card-title" style="font-size:1.05rem;">Java &amp; First Script</h4>
+            <p class="card-body" style="margin-top:0;">Core Java OOP, Collections, <code>ConfigReader</code> &amp; First Selenium Script.</p>
+          </article>
+
+          <article class="curriculum-day">
+            <span class="day-badge">Day 2 &middot; Slides 21&ndash;36</span>
+            <h4 class="card-title" style="font-size:1.05rem;">Locators &amp; UI Controls</h4>
+            <p class="card-body" style="margin-top:0;">CSS/XPath Locators, UI Controls, Waits, Alerts, Windows, iFrames &amp; Screenshots.</p>
+          </article>
+
+          <article class="curriculum-day">
+            <span class="day-badge">Day 3 &middot; Slides 37&ndash;49</span>
+            <h4 class="card-title" style="font-size:1.05rem;">TestNG &amp; Page Objects</h4>
+            <p class="card-body" style="margin-top:0;">TestNG Lifecycle, Assertions, Parallel Execution &amp; Page Object Model.</p>
+          </article>
+
+          <article class="curriculum-day">
+            <span class="day-badge">Day 4 &middot; Slides 50&ndash;61</span>
+            <h4 class="card-title" style="font-size:1.05rem;">BDD &amp; CI/CD Pipelines</h4>
+            <p class="card-body" style="margin-top:0;">Cucumber BDD Feature Files, Step Definitions, Hooks, GitHub Actions &amp; Jenkins CI/CD.</p>
+          </article>
+
+          <article class="curriculum-day">
+            <span class="day-badge">Day 5 &middot; Slides 62&ndash;75</span>
+            <h4 class="card-title" style="font-size:1.05rem;">API &amp; Hybrid Patterns</h4>
+            <p class="card-body" style="margin-top:0;">RestAssured API Testing, Jackson POJOs &amp; Hybrid UI+API Patterns.</p>
+          </article>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/achauhan3/demoqa-automation-bootcamp" target="_blank" rel="noopener noreferrer">
+            <span>Open Bootcamp Repository</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10"></path>
+              <path d="M7 17 17 7"></path>
+            </svg>
+          </a>
+          <a class="btn btn-secondary" href="#repositories">
+            <span>Back to all repositories</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./index.html">
+            <span class="brand-mark" aria-hidden="true">AC</span>
+            <span class="brand-text">Abhishek Chauhan</span>
+          </a>
+          <p>
+            Automation Test Engineer &amp; aspiring Test Automation Architect focused on Java, Selenium 4, Cucumber BDD, RestAssured, and CI/CD.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html#about">About</a></li>
+            <li><a href="./index.html#skills">Skills</a></li>
+            <li><a href="./projects.html">Projects</a></li>
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Featured Repos</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/achauhan3/demoqa-automation-bootcamp" target="_blank" rel="noopener noreferrer">demoqa-automation-bootcamp</a></li>
+            <li><a href="https://github.com/achauhan3/testautomationframework" target="_blank" rel="noopener noreferrer">testautomationframework</a></li>
+            <li><a href="https://github.com/achauhan3/tosca_sample" target="_blank" rel="noopener noreferrer">tosca_sample</a></li>
+            <li><a href="https://github.com/achauhan3/JavaBasics" target="_blank" rel="noopener noreferrer">JavaBasics</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/achauhan3" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/ascrocks/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="./posts/selenium-xpath-basics.html">Latest Post</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Abhishek Chauhan. Built cleanly for GitHub Pages.</p>
+        <a href="#main">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
