@@ -24,7 +24,7 @@ jobs:
       - name: Stage static site artifact
         run: |
           mkdir -p _site
-          cp -r index.html projects.html blog.html posts css js assets robots.txt sitemap.xml .nojekyll _site/
+          cp -r index.html projects.html toastmasters.html blog.html posts css js assets robots.txt sitemap.xml .nojekyll _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
