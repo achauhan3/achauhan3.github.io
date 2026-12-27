@@ -71,13 +71,13 @@
         <a class="nav-link" href="./index.html#experience">Experience</a>
         <a class="nav-link" href="./index.html#case-studies">Architecture</a>
         <a class="nav-link is-active" href="./projects.html" aria-current="page">Projects</a>
-        <a class="nav-link" href="./blog.html">Blog</a>
         <a class="nav-link" href="./toastmasters.html">Toastmasters</a>
+        <a class="nav-link" href="./blog.html">Blog</a>
         <a class="nav-link" href="./index.html#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
+        <button id="theme-toggle" class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2"></path>
@@ -332,115 +332,127 @@
         </div>
 
         <div
-          class="case-panel"
+          class="case-panel card card-featured"
           id="case-panel-bootcamp"
           role="tabpanel"
           aria-labelledby="case-tab-bootcamp"
           data-case-panel="bootcamp"
         >
-          <div class="card card-featured">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">demoqa-automation-bootcamp &mdash; 5-Layer Architecture</h3>
-                <p class="card-body">Thread-safe hybrid UI + API execution flow with dual CI/CD pipelines and clean separation of concerns.</p>
-              </div>
-              <span class="badge badge-accent">5 Layers</span>
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">demoqa-automation-bootcamp &mdash; 5-Layer Architecture</h3>
+              <p class="card-body">Thread-safe hybrid UI + API execution flow with dual CI/CD pipelines and clean separation of concerns.</p>
             </div>
+            <span class="badge badge-accent">5 Layers</span>
+          </div>
 
-            <div class="arch-flow" aria-label="demoqa-automation-bootcamp execution flow">
-              <div class="arch-flow-node">
-                <strong>ConfigReader</strong>
-                <span>Environment &amp; browser props</span>
-              </div>
-              <span class="arch-flow-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-flow-node">
-                <strong>DriverFactory (ThreadLocal)</strong>
-                <span>Isolated headless CI sessions</span>
-              </div>
-              <span class="arch-flow-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-flow-node">
-                <strong>POM &amp; API POJOs</strong>
-                <span>BasePage &middot; Jackson models</span>
-              </div>
-              <span class="arch-flow-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-flow-node">
-                <strong>TestNG / Cucumber</strong>
-                <span>Parallel XML &amp; BDD runners</span>
-              </div>
-              <span class="arch-flow-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-flow-node">
-                <strong>GitHub Actions / Jenkins</strong>
-                <span>Automated CI &amp; logs</span>
-              </div>
+          <div class="arch-flow" aria-label="demoqa-automation-bootcamp execution flow">
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">ConfigReader</span>
+              <span class="arch-flow-sub">Environment &amp; browser props</span>
             </div>
+            <span class="arch-flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">DriverFactory (ThreadLocal)</span>
+              <span class="arch-flow-sub">Isolated headless CI sessions</span>
+            </div>
+            <span class="arch-flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">POM &amp; API POJOs</span>
+              <span class="arch-flow-sub">BasePage &middot; Jackson models</span>
+            </div>
+            <span class="arch-flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">TestNG / Cucumber</span>
+              <span class="arch-flow-sub">Parallel XML &amp; BDD runners</span>
+            </div>
+            <span class="arch-flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">GitHub Actions / Jenkins</span>
+              <span class="arch-flow-sub">Automated CI &amp; logs</span>
+            </div>
+          </div>
 
-            <div class="card-footer">
-              <ul class="tag-list" aria-label="Stack">
-                <li class="tag">Java 17+</li>
-                <li class="tag">Selenium 4.27.0</li>
-                <li class="tag">TestNG 7.10.2</li>
-                <li class="tag">Cucumber 7.20.1</li>
-                <li class="tag">RestAssured 5.5.0</li>
-              </ul>
-              <a class="inline-link" href="https://github.com/achauhan3/demoqa-automation-bootcamp" target="_blank" rel="noopener noreferrer">Inspect repo &rarr;</a>
-            </div>
+          <div class="card-footer">
+            <ul class="tag-list" aria-label="Stack">
+              <li class="tag">Java 17+</li>
+              <li class="tag">Selenium 4.27.0</li>
+              <li class="tag">TestNG 7.10.2</li>
+              <li class="tag">Cucumber 7.20.1</li>
+              <li class="tag">RestAssured 5.5.0</li>
+            </ul>
+            <a class="inline-link" href="https://github.com/achauhan3/demoqa-automation-bootcamp" target="_blank" rel="noopener noreferrer">Inspect repo &rarr;</a>
           </div>
         </div>
 
         <div
-          class="case-panel"
+          class="case-panel card"
           id="case-panel-framework"
           role="tabpanel"
           aria-labelledby="case-tab-framework"
           data-case-panel="framework"
           hidden
         >
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">testautomationframework &mdash; Modular Execution Flow</h3>
-                <p class="card-body">Unified Maven orchestration connecting TestNG, Cucumber BDD, Selenium WebDriver, and RestAssured with automated driver management.</p>
-              </div>
-              <span class="badge badge-blue">Modular</span>
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">testautomationframework &mdash; Modular Execution Flow</h3>
+              <p class="card-body">Unified Maven orchestration connecting TestNG, Cucumber BDD, Selenium WebDriver, and RestAssured with automated driver management.</p>
             </div>
+            <span class="badge badge-blue">Modular</span>
+          </div>
 
-            <div class="arch-flow" aria-label="testautomationframework execution flow">
-              <div class="arch-flow-node">
-                <strong>Maven Surefire</strong>
-                <span>Build &amp; suite orchestration</span>
-              </div>
-              <span class="arch-flow-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-flow-node">
-                <strong>TestNG / Cucumber</strong>
-                <span>Test lifecycle &amp; BDD specs</span>
-              </div>
-              <span class="arch-flow-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-flow-node">
-                <strong>Selenium / RestAssured</strong>
-                <span>Unified UI &amp; API checks</span>
-              </div>
-              <span class="arch-flow-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-flow-node">
-                <strong>WebDriverManager</strong>
-                <span>Automated binary setup</span>
-              </div>
-              <span class="arch-flow-arrow" aria-hidden="true">&rarr;</span>
-              <div class="arch-flow-node">
-                <strong>Unified Reporting</strong>
-                <span>Actionable run summaries</span>
-              </div>
+          <div class="arch-flow" aria-label="testautomationframework execution flow">
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">Maven Surefire</span>
+              <span class="arch-flow-sub">Build &amp; suite orchestration</span>
             </div>
+            <span class="arch-flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">TestNG / Cucumber</span>
+              <span class="arch-flow-sub">Test lifecycle &amp; BDD specs</span>
+            </div>
+            <span class="arch-flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">Selenium / RestAssured</span>
+              <span class="arch-flow-sub">Unified UI &amp; API checks</span>
+            </div>
+            <span class="arch-flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">WebDriverManager</span>
+              <span class="arch-flow-sub">Automated binary setup</span>
+            </div>
+            <span class="arch-flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+            <div class="arch-flow-node">
+              <span class="arch-flow-label">Unified Reporting</span>
+              <span class="arch-flow-sub">Actionable run summaries</span>
+            </div>
+          </div>
 
-            <div class="card-footer">
-              <ul class="tag-list" aria-label="Stack">
-                <li class="tag">Java</li>
-                <li class="tag">Maven Surefire</li>
-                <li class="tag">TestNG 7.8</li>
-                <li class="tag">Cucumber 7.13</li>
-                <li class="tag">RestAssured 5.3</li>
-              </ul>
-              <a class="inline-link" href="https://github.com/achauhan3/testautomationframework" target="_blank" rel="noopener noreferrer">Inspect repo &rarr;</a>
-            </div>
+          <div class="card-footer">
+            <ul class="tag-list" aria-label="Stack">
+              <li class="tag">Java</li>
+              <li class="tag">Maven Surefire</li>
+              <li class="tag">TestNG 7.8</li>
+              <li class="tag">Cucumber 7.13</li>
+              <li class="tag">RestAssured 5.3</li>
+            </ul>
+            <a class="inline-link" href="https://github.com/achauhan3/testautomationframework" target="_blank" rel="noopener noreferrer">Inspect repo &rarr;</a>
           </div>
         </div>
 
@@ -458,7 +470,7 @@
                 <h3 class="card-title">Enterprise AI &amp; QE Case Study</h3>
                 <p class="card-body">Applied AI, Parasoft SOAtest &amp; OpenAI Codex workflows &mdash; Coming Soon!</p>
               </div>
-              <span class="coming-soon-badge badge badge-amber">Coming Soon</span>
+              <span class="coming-soon-badge">Coming Soon</span>
             </div>
             <p class="card-body">
               A sanitized architectural walkthrough documenting practical patterns for integrating AI-assisted test authoring, Parasoft SOAtest REST/SOAP automation, and OpenAI Codex workflows into enterprise Quality Engineering delivery pipelines.
@@ -510,7 +522,8 @@
                 <span>Copy</span>
               </button>
             </div>
-            <pre class="code-block"><code><span class="syntax-fn">git</span> clone <span class="syntax-str">https://github.com/achauhan3/demoqa-automation-bootcamp.git</span>
+            <pre class="code-block"><code><span class="syntax-fn">git</span> clone \
+  <span class="syntax-str">https://github.com/achauhan3/demoqa-automation-bootcamp.git</span>
 <span class="syntax-kw">cd</span> demoqa-automation-bootcamp
 <span class="syntax-fn">mvn</span> test-compile</code></pre>
           </div>
@@ -600,8 +613,8 @@
             <li><a href="./index.html#experience">Experience</a></li>
             <li><a href="./index.html#case-studies">Architecture</a></li>
             <li><a href="./projects.html">Projects</a></li>
-            <li><a href="./blog.html">Blog</a></li>
             <li><a href="./toastmasters.html">Toastmasters</a></li>
+            <li><a href="./blog.html">Blog</a></li>
             <li><a href="./index.html#contact">Contact</a></li>
           </ul>
         </div>
@@ -617,9 +630,9 @@
         <div>
           <h3 class="footer-heading">Connect</h3>
           <ul class="footer-links">
-            <li><a href="mailto:sonuchauhanin@gmail.com">Email</a></li>
             <li><a href="https://github.com/achauhan3" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="https://linkedin.com/in/ascrocks/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:sonuchauhanin@gmail.com">Email</a></li>
             <li><a href="./posts/selenium-xpath-basics.html">Latest Post</a></li>
           </ul>
         </div>
@@ -627,7 +640,7 @@
 
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> Abhishek Chauhan, DTM. Built cleanly for GitHub Pages.</p>
-        <a href="#main">Back to top &uarr;</a>
+        <span class="muted">Pune, Maharashtra, India</span>
       </div>
     </div>
   </footer>
