@@ -99,7 +99,7 @@ const SITE_CONFIG = {
     if (!header) return;
 
     const update = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 12);
+      header.classList.toggle('is-scrolled', window.scrollY > 2);
     };
 
     update();
@@ -140,7 +140,7 @@ const SITE_CONFIG = {
     window.addEventListener(
       'resize',
       () => {
-        if (window.innerWidth > 820 && nav.classList.contains('is-open')) {
+        if (window.innerWidth > 960 && nav.classList.contains('is-open')) {
           setOpen(false);
         }
       },
@@ -575,8 +575,39 @@ const SITE_CONFIG = {
           });
         }
         btn.removeAttribute('aria-disabled');
+        btn.removeAttribute('disabled');
         btn.classList.remove('btn-coming-soon');
+
+        const labelSpan = Array.from(btn.querySelectorAll('span')).find((el) =>
+          /coming soon/i.test(el.textContent)
+        );
+        if (labelSpan) {
+          labelSpan.textContent = labelSpan.textContent.replace(
+            /(?:resume\s*[·•-]\s*)?coming soon/i,
+            'Download Resume'
+          );
+        } else {
+          const textNodes = Array.from(btn.childNodes).filter(
+            (n) => n.nodeType === Node.TEXT_NODE && /coming soon/i.test(n.textContent)
+          );
+          if (textNodes.length > 0) {
+            textNodes.forEach((n) => {
+              n.textContent = n.textContent.replace(
+                /(?:resume\s*[·•-]\s*)?coming soon/i,
+                'Download Resume'
+              );
+            });
+          } else if (/coming soon/i.test(btn.textContent)) {
+            const svg = btn.querySelector('svg');
+            btn.textContent = '';
+            if (svg) btn.appendChild(svg);
+            const span = document.createElement('span');
+            span.textContent = 'Download Resume';
+            btn.appendChild(span);
+          }
+        }
       } else {
+        btn.removeAttribute('disabled');
         btn.setAttribute('aria-disabled', 'true');
         btn.addEventListener('click', (event) => {
           event.preventDefault();
@@ -667,6 +698,11 @@ const SITE_CONFIG = {
       if (!emailRegex.test(email)) {
         setStatus('error', 'Please enter a valid email address.');
         if (emailField) emailField.focus();
+        return;
+      }
+      if (subject.length < 3) {
+        setStatus('error', 'Please enter a subject (at least 3 characters).');
+        if (subjectField) subjectField.focus();
         return;
       }
       if (message.length < 10) {

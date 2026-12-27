@@ -80,7 +80,7 @@
 <body>
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
 
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Sticky Header -->
   <header class="site-header" data-header>
@@ -94,13 +94,13 @@
         <a class="nav-link" href="../index.html#experience">Experience</a>
         <a class="nav-link" href="../index.html#case-studies">Architecture</a>
         <a class="nav-link" href="../projects.html">Projects</a>
-        <a class="nav-link is-active" href="../blog.html" aria-current="page">Blog</a>
         <a class="nav-link" href="../toastmasters.html">Toastmasters</a>
+        <a class="nav-link is-active" href="../blog.html" aria-current="page">Blog</a>
         <a class="nav-link" href="../index.html#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
+        <button id="theme-toggle" class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2"></path>
@@ -132,7 +132,7 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main">
     <article>
       <!-- Article Hero -->
       <header class="article-hero hero">
@@ -169,7 +169,7 @@
               >
               <strong>Abhishek Chauhan, DTM</strong>
             </span>
-            <span aria-hidden="true">&middot;</span>
+            <span class="article-meta-sep" aria-hidden="true">&middot;</span>
             <span style="display: inline-flex; align-items: center; gap: 0.35rem;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
@@ -179,7 +179,7 @@
               </svg>
               <time datetime="2025-08-30">August 30, 2025</time>
             </span>
-            <span aria-hidden="true">&middot;</span>
+            <span class="article-meta-sep" aria-hidden="true">&middot;</span>
             <span style="display: inline-flex; align-items: center; gap: 0.35rem;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -219,7 +219,7 @@
                     <span>Copy</span>
                   </button>
                 </div>
-                <pre class="code-block" style="margin: 0; border: 0; border-radius: 0; box-shadow: none;"><code><span class="syntax-cm">// Absolute XPath (fragile)</span>
+                <pre class="code-block"><code><span class="syntax-cm">// Absolute XPath (fragile)</span>
 driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"/html/body/div[2]/form/input[1]"</span>));
 
 <span class="syntax-cm">// Relative XPath (stable)</span>
@@ -259,7 +259,7 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
                     <span>Copy</span>
                   </button>
                 </div>
-                <pre class="code-block" style="margin: 0; border: 0; border-radius: 0; box-shadow: none;"><code><span class="syntax-cm">// Absolute (avoid)</span>
+                <pre class="code-block"><code><span class="syntax-cm">// Absolute (avoid)</span>
 /<span class="syntax-kw">html</span>/<span class="syntax-kw">body</span>/<span class="syntax-kw">div</span>/<span class="syntax-kw">form</span>/<span class="syntax-kw">input</span>[1]
 
 <span class="syntax-cm">// Relative (use)</span>
@@ -317,7 +317,7 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
                     <span>Copy</span>
                   </button>
                 </div>
-                <pre class="code-block" style="margin: 0; border: 0; border-radius: 0; box-shadow: none;"><code><span class="syntax-cm">// id changes like 'user_1234'</span>
+                <pre class="code-block"><code><span class="syntax-cm">// id changes like 'user_1234'</span>
 driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//input[contains(@id,'user_')]"</span>));</code></pre>
               </div>
 
@@ -336,7 +336,7 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
                     <span>Copy</span>
                   </button>
                 </div>
-                <pre class="code-block" style="margin: 0; border: 0; border-radius: 0; box-shadow: none;"><code>driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//input[starts-with(@name,'pass')]"</span>));</code></pre>
+                <pre class="code-block"><code>driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//input[starts-with(@name,'pass')]"</span>));</code></pre>
               </div>
 
               <h3><code>text()</code> &mdash; when visible text is stable</h3>
@@ -354,7 +354,7 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
                     <span>Copy</span>
                   </button>
                 </div>
-                <pre class="code-block" style="margin: 0; border: 0; border-radius: 0; box-shadow: none;"><code>driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//button[text()='Login']"</span>));</code></pre>
+                <pre class="code-block"><code>driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//button[text()='Login']"</span>));</code></pre>
               </div>
 
               <aside class="callout callout-tip" aria-label="Pro tip">
@@ -386,7 +386,7 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
                     <span>Copy</span>
                   </button>
                 </div>
-                <pre class="code-block" style="margin: 0; border: 0; border-radius: 0; box-shadow: none;"><code><span class="syntax-cm">// Both conditions must be true</span>
+                <pre class="code-block"><code><span class="syntax-cm">// Both conditions must be true</span>
 driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//input[@type='text' and @name='username']"</span>));
 
 <span class="syntax-cm">// Either can match</span>
@@ -410,7 +410,7 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
                     <span>Copy</span>
                   </button>
                 </div>
-                <pre class="code-block" style="margin: 0; border: 0; border-radius: 0; box-shadow: none;"><code><span class="syntax-cm">// Parent of the username field</span>
+                <pre class="code-block"><code><span class="syntax-cm">// Parent of the username field</span>
 driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//input[@id='username']/parent::*"</span>));
 
 <span class="syntax-cm">// Sibling input next to a label</span>
@@ -435,7 +435,7 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
                     <span>Copy</span>
                   </button>
                 </div>
-                <pre class="code-block" style="margin: 0; border: 0; border-radius: 0; box-shadow: none;"><code>&lt;<span class="syntax-kw">form</span>&gt;
+                <pre class="code-block"><code>&lt;<span class="syntax-kw">form</span>&gt;
   &lt;<span class="syntax-kw">label</span> for=<span class="syntax-str">"username"</span>&gt;User&lt;/<span class="syntax-kw">label</span>&gt;
   &lt;<span class="syntax-kw">input</span> type=<span class="syntax-str">"text"</span> id=<span class="syntax-str">"username"</span> name=<span class="syntax-str">"username"</span>&gt;
   &lt;<span class="syntax-kw">label</span> for=<span class="syntax-str">"password"</span>&gt;Pass&lt;/<span class="syntax-kw">label</span>&gt;
@@ -458,7 +458,7 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
                     <span>Copy</span>
                   </button>
                 </div>
-                <pre class="code-block" style="margin: 0; border: 0; border-radius: 0; box-shadow: none;"><code>driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//input[@id='username']"</span>)).<span class="syntax-fn">sendKeys</span>(<span class="syntax-str">"testuser"</span>);
+                <pre class="code-block"><code>driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//input[@id='username']"</span>)).<span class="syntax-fn">sendKeys</span>(<span class="syntax-str">"testuser"</span>);
 driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//input[@id='password']"</span>)).<span class="syntax-fn">sendKeys</span>(<span class="syntax-str">"secret"</span>);
 driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</span>.<span class="syntax-fn">xpath</span>(<span class="syntax-str">"//input[@value='Login']"</span>)).<span class="syntax-fn">click</span>();</code></pre>
               </div>
@@ -587,8 +587,8 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
             <li><a href="../index.html#experience">Experience</a></li>
             <li><a href="../index.html#case-studies">Architecture</a></li>
             <li><a href="../projects.html">Projects</a></li>
-            <li><a href="../blog.html">Blog</a></li>
             <li><a href="../toastmasters.html">Toastmasters</a></li>
+            <li><a href="../blog.html">Blog</a></li>
             <li><a href="../index.html#contact">Contact</a></li>
           </ul>
         </div>
@@ -604,17 +604,17 @@ driver.<span class="syntax-fn">findElement</span>(<span class="syntax-ty">By</sp
         <div>
           <h3 class="footer-heading">Connect</h3>
           <ul class="footer-links">
-            <li><a href="mailto:sonuchauhanin@gmail.com">Email</a></li>
             <li><a href="https://github.com/achauhan3" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="https://linkedin.com/in/ascrocks/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="../blog.html">All Articles</a></li>
+            <li><a href="mailto:sonuchauhanin@gmail.com">Email</a></li>
+            <li><a href="./selenium-xpath-basics.html">Latest Post</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> Abhishek Chauhan, DTM. Built cleanly for GitHub Pages.</p>
-        <a href="#main-content">Back to top &uarr;</a>
+        <span class="muted">Pune, Maharashtra, India</span>
       </div>
     </div>
   </footer>
