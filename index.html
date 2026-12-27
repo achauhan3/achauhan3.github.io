@@ -38,6 +38,9 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 
+  <!-- Preload hero portrait for fast LCP -->
+  <link rel="preload" as="image" href="./assets/img/hero-photo.webp" type="image/webp" fetchpriority="high">
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -167,16 +170,19 @@
           </div>
 
           <div class="hero-meta">
-            <img
-              class="avatar-inline"
-              src="./assets/img/hero-photo.jpg"
-              onerror="this.onerror=null;this.src='./assets/img/avatar-monogram.svg'"
-              alt="Abhishek Chauhan, DTM portrait"
-              width="40"
-              height="40"
-              loading="eager"
-              decoding="async"
-            >
+            <picture>
+              <source srcset="./assets/img/avatar-sm.webp" type="image/webp">
+              <img
+                class="avatar-inline"
+                src="./assets/img/avatar-sm.jpg"
+                onerror="this.onerror=null;this.src='./assets/img/avatar-monogram.svg'"
+                alt="Abhishek Chauhan, DTM portrait"
+                width="40"
+                height="40"
+                loading="eager"
+                decoding="async"
+              >
+            </picture>
             <span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
@@ -199,16 +205,20 @@
         <!-- Hero Portrait Card -->
         <div class="hero-visual">
           <figure class="hero-image-card" aria-label="Portrait of Abhishek Chauhan, DTM">
-            <img
-              class="hero-image"
-              src="./assets/img/hero-photo.jpg"
-              onerror="this.onerror=null;this.src='./assets/img/avatar-monogram.svg'"
-              alt="Abhishek Chauhan, DTM"
-              width="420"
-              height="420"
-              loading="eager"
-              decoding="async"
-            >
+            <picture>
+              <source srcset="./assets/img/hero-photo.webp" type="image/webp">
+              <img
+                class="hero-image"
+                src="./assets/img/hero-photo.jpg"
+                onerror="this.onerror=null;this.src='./assets/img/avatar-monogram.svg'"
+                alt="Abhishek Chauhan, DTM"
+                width="420"
+                height="420"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </picture>
             <figcaption class="hero-image-caption">
               <span class="hero-image-name">Abhishek Chauhan, DTM</span>
               <span class="hero-image-role">Quality Engineering &amp; AI Solutions</span>
