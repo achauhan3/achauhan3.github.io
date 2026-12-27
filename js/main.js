@@ -3,6 +3,19 @@
    Zero dependencies · Progressive enhancement
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   Site Configuration — edit these values to activate placeholders in 1 line
+   -------------------------------------------------------------------------- */
+const SITE_CONFIG = {
+  contactEmail: "sonuchauhanin@gmail.com",
+  // Paste your Formspree endpoint (e.g. "https://formspree.io/f/xxxxxx")
+  // OR Web3Forms access key (set formProvider: "web3forms") to enable live submissions:
+  formProvider: "custom", // "formspree" | "web3forms" | "custom"
+  formEndpoint: "",       // e.g. "https://formspree.io/f/your_id"
+  web3formsKey: "",       // e.g. "your-web3forms-access-key"
+  resumeUrl: "",          // e.g. "./assets/Abhishek_Chauhan_Resume.pdf"
+};
+
 (function () {
   'use strict';
 
@@ -33,7 +46,7 @@
   };
 
   let toastTimer = null;
-  function showToast(message) {
+  function showToast(message, duration = 2000) {
     let toast = document.getElementById('toast') || document.querySelector('.toast');
     if (!toast) {
       toast = document.createElement('div');
@@ -49,7 +62,7 @@
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       toast.classList.remove('is-visible');
-    }, 2000);
+    }, duration);
   }
 
   // 2. Theme Toggle (default: 'dark')
@@ -500,14 +513,280 @@
     sections.forEach((section) => observer.observe(section));
   }
 
+  // 14. Architecture Case Study Tabs
+  function initCaseTabs() {
+    document.querySelectorAll('.case-tabs').forEach((tablist) => {
+      const tabs = Array.from(tablist.querySelectorAll('.case-tab[data-case-tab]'));
+      if (tabs.length === 0) return;
+
+      const scope =
+        tablist.closest('[data-case-studies], .case-studies, section') || document;
+      const panels = Array.from(scope.querySelectorAll('.case-panel[data-case-panel]'));
+      if (panels.length === 0) return;
+
+      const activate = (targetTab, focusTab = false) => {
+        const key = targetTab.dataset.caseTab;
+        tabs.forEach((tab) => {
+          const isSelected = tab === targetTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+        panels.forEach((panel) => {
+          const isMatch = panel.dataset.casePanel === key;
+          panel.hidden = !isMatch;
+          panel.classList.toggle('is-active', isMatch);
+        });
+        if (focusTab) targetTab.focus();
+      };
+
+      const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+      activate(initial, false);
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(tab, false));
+
+        tab.addEventListener('keydown', (event) => {
+          let nextIndex = -1;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
+
+          if (nextIndex !== -1) {
+            event.preventDefault();
+            activate(tabs[nextIndex], true);
+          }
+        });
+      });
+    });
+  }
+
+  // 15. Resume Download Button (configurable via SITE_CONFIG.resumeUrl)
+  function initResumeButtons() {
+    const resumeUrl = (SITE_CONFIG.resumeUrl || '').trim();
+    document.querySelectorAll('[data-resume-btn]').forEach((btn) => {
+      if (resumeUrl) {
+        if (btn.tagName === 'A') {
+          btn.setAttribute('href', resumeUrl);
+          btn.setAttribute('download', '');
+        } else {
+          btn.addEventListener('click', () => {
+            window.open(resumeUrl, '_blank', 'noopener,noreferrer');
+          });
+        }
+        btn.removeAttribute('aria-disabled');
+        btn.classList.remove('btn-coming-soon');
+      } else {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.addEventListener('click', (event) => {
+          event.preventDefault();
+          showToast(
+            'Updated Resume PDF coming soon — connect on LinkedIn or email for a copy.',
+            3800
+          );
+        });
+      }
+    });
+  }
+
+  // 16. Contact Form Handler (Formspree / Web3Forms / safe mailto fallback)
+  function buildMailtoHref(name, email, subject, message) {
+    const targetEmail = (SITE_CONFIG.contactEmail || 'sonuchauhanin@gmail.com').trim();
+    const resolvedSubject = subject || `Portfolio inquiry from ${name}`;
+    const bodyLines = [
+      message,
+      '',
+      '---',
+      `Name: ${name}`,
+      `Email: ${email}`
+    ];
+    return (
+      `mailto:${targetEmail}` +
+      `?subject=${encodeURIComponent(resolvedSubject)}` +
+      `&body=${encodeURIComponent(bodyLines.join('\n'))}`
+    );
+  }
+
+  function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    const getField = (name) =>
+      form.elements.namedItem(name) || form.querySelector(`[name="${name}"], #${name}`);
+
+    let statusEl = form.querySelector('.form-status');
+    if (!statusEl) {
+      statusEl = document.createElement('div');
+      statusEl.className = 'form-status';
+      statusEl.setAttribute('role', 'status');
+      statusEl.setAttribute('aria-live', 'polite');
+      statusEl.hidden = true;
+      form.appendChild(statusEl);
+    }
+
+    const setStatus = (type, nodes) => {
+      statusEl.classList.remove('is-success', 'is-error', 'is-info');
+      statusEl.classList.add(`is-${type}`);
+      statusEl.textContent = '';
+      if (typeof nodes === 'string') {
+        statusEl.textContent = nodes;
+      } else {
+        nodes.forEach((node) => statusEl.appendChild(node));
+      }
+      statusEl.hidden = false;
+    };
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      // Anti-spam honeypot check
+      const honeypot = getField('website');
+      if (honeypot && honeypot.value.trim() !== '') {
+        setStatus('success', 'Thank you for your message!');
+        form.reset();
+        return;
+      }
+
+      const nameField = getField('name');
+      const emailField = getField('email');
+      const subjectField = getField('subject');
+      const messageField = getField('message');
+
+      const name = nameField ? nameField.value.trim() : '';
+      const email = emailField ? emailField.value.trim() : '';
+      const subject = subjectField ? subjectField.value.trim() : '';
+      const message = messageField ? messageField.value.trim() : '';
+
+      if (name.length < 2) {
+        setStatus('error', 'Please enter your name (at least 2 characters).');
+        if (nameField) nameField.focus();
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        setStatus('error', 'Please enter a valid email address.');
+        if (emailField) emailField.focus();
+        return;
+      }
+      if (message.length < 10) {
+        setStatus('error', 'Please enter a brief message (at least 10 characters).');
+        if (messageField) messageField.focus();
+        return;
+      }
+
+      const web3formsKey = (SITE_CONFIG.web3formsKey || '').trim();
+      const formEndpoint = (SITE_CONFIG.formEndpoint || '').trim();
+      const useWeb3Forms =
+        (SITE_CONFIG.formProvider === 'web3forms' && web3formsKey.length > 0) ||
+        (!formEndpoint && web3formsKey.length > 0);
+      const isConfigured = useWeb3Forms || formEndpoint.length > 0;
+
+      const mailtoHref = buildMailtoHref(name, email, subject, message);
+
+      if (!isConfigured) {
+        const link = document.createElement('a');
+        link.href = mailtoHref;
+        link.textContent = 'Open pre-filled email draft';
+
+        setStatus('info', [
+          document.createTextNode(
+            'This contact form is ready to activate (add a Formspree endpoint or Web3Forms key in js/main.js). You can send your message in one click right now: '
+          ),
+          link,
+          document.createTextNode('.')
+        ]);
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+      const originalLabel = submitBtn
+        ? submitBtn.tagName === 'INPUT'
+          ? submitBtn.value
+          : submitBtn.innerHTML
+        : '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+        if (submitBtn.tagName === 'INPUT') submitBtn.value = 'Sending...';
+        else submitBtn.textContent = 'Sending...';
+      }
+
+      try {
+        let response;
+        if (useWeb3Forms) {
+          response = await window.fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: web3formsKey,
+              name,
+              email,
+              subject: subject || `Portfolio inquiry from ${name}`,
+              message,
+              botcheck: ''
+            })
+          });
+        } else {
+          response = await window.fetch(formEndpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              subject: subject || `Portfolio inquiry from ${name}`,
+              message
+            })
+          });
+        }
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || (useWeb3Forms && result.success === false)) {
+          throw new Error(result.message || 'Submission failed');
+        }
+
+        setStatus('success', 'Message sent! Thanks for reaching out — I will reply shortly.');
+        showToast('Message sent successfully');
+        form.reset();
+      } catch (_) {
+        const fallbackLink = document.createElement('a');
+        fallbackLink.href = mailtoHref;
+        fallbackLink.textContent = `email ${SITE_CONFIG.contactEmail} directly`;
+
+        setStatus('error', [
+          document.createTextNode('Unable to send message right now. Please try again or '),
+          fallbackLink,
+          document.createTextNode('.')
+        ]);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          if (submitBtn.tagName === 'INPUT') submitBtn.value = originalLabel;
+          else submitBtn.innerHTML = originalLabel;
+        }
+      }
+    });
+  }
+
   // Bootstrap
   function init() {
     initThemeToggle();
     initHeaderScroll();
     initMobileNav();
     initCodeTabs();
+    initCaseTabs();
     initCopyButtons();
     initProjectFilters();
+    initResumeButtons();
+    initContactForm();
     initScrollReveal();
     initReadingProgress();
     initBackToTop();
