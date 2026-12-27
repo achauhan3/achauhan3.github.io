@@ -3286,23 +3286,35 @@ hr {
   position: relative;
   margin: 0;
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
   margin-inline: auto;
   overflow: hidden;
   border-radius: var(--radius-xl);
-  border: 1px dashed var(--border-strong);
+  border: 1px solid var(--border-strong);
   background:
     radial-gradient(ellipse 75% 65% at 50% 25%, var(--hero-glow-1), transparent 72%),
     var(--surface);
   box-shadow: var(--shadow-lg);
+  transition: border-color var(--t-base), box-shadow var(--t-base), transform var(--t-base);
+}
+
+.hero-image-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
 }
 
 .hero-image {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 15%;
+}
+
+.avatar-inline,
+.avatar-img {
+  object-fit: cover;
+  object-position: center 15%;
 }
 
 .hero-image-placeholder {
