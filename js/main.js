@@ -14,6 +14,12 @@ const SITE_CONFIG = {
   formEndpoint: "",       // e.g. "https://formspree.io/f/your_id"
   web3formsKey: "",       // e.g. "your-web3forms-access-key"
   resumeUrl: "",          // e.g. "./assets/Abhishek_Chauhan_Resume.pdf"
+  // Public hit counter (no account required via Abacus)
+  counterProvider: "abacus", // "abacus" | "goatcounter" | "none"
+  counterNamespace: "achauhan3.github.io",
+  abacusBaseUrl: "https://abacus.jasoncameron.dev",
+  // Optional if switching counterProvider to "goatcounter":
+  goatCounterCode: "",
 };
 
 (function () {
@@ -812,6 +818,146 @@ const SITE_CONFIG = {
     });
   }
 
+  // 17. Public Visitor / View Counter (Abacus zero-account default, optional GoatCounter)
+  function initVisitorCounter() {
+    const provider = (SITE_CONFIG.counterProvider || 'none').toLowerCase();
+    if (provider === 'none') return;
+
+    const totalEl = document.querySelector('[data-visit-counter]');
+    const totalCountEl = document.querySelector('[data-visit-count]');
+    const pageEl = document.querySelector('[data-page-views]');
+    const pageCountEl = document.querySelector('[data-page-view-count]');
+    if (!totalEl && !pageEl) return;
+
+    const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname);
+
+    const revealTotal = (value) => {
+      if (value === null || value === undefined || value === '') return;
+      if (!totalEl || !totalCountEl) return;
+      totalCountEl.textContent = typeof value === 'number' ? value.toLocaleString() : String(value);
+      totalEl.hidden = false;
+      requestAnimationFrame(() => totalEl.classList.add('is-loaded'));
+    };
+
+    const revealPage = (value) => {
+      if (value === null || value === undefined || value === '') return;
+      if (!pageEl || !pageCountEl) return;
+      pageCountEl.textContent = typeof value === 'number' ? value.toLocaleString() : String(value);
+      pageEl.hidden = false;
+      const prevSep = pageEl.previousElementSibling;
+      if (prevSep && prevSep.classList.contains('article-meta-sep')) {
+        prevSep.hidden = false;
+      }
+      requestAnimationFrame(() => pageEl.classList.add('is-loaded'));
+    };
+
+    if (provider === 'abacus') {
+      const ns = (SITE_CONFIG.counterNamespace || window.location.hostname || '').trim();
+      const apiBase = (SITE_CONFIG.abacusBaseUrl || 'https://abacus.jasoncameron.dev').replace(/\/+$/, '');
+      if (!ns) return;
+
+      const hitOrGet = async (key, sessionFlag) => {
+        const cacheKey = `abacus_val_${ns}_${key}`;
+        let alreadyHit = false;
+        try {
+          alreadyHit = window.sessionStorage.getItem(sessionFlag) === '1';
+        } catch (_) {
+          // Ignore sessionStorage errors.
+        }
+
+        const action = !isLocal && !alreadyHit ? 'hit' : 'get';
+        const endpoint = `${apiBase}/${action}/${encodeURIComponent(ns)}/${encodeURIComponent(key)}`;
+
+        try {
+          const res = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (!data || typeof data.value !== 'number') return null;
+
+          if (action === 'hit') {
+            try {
+              window.sessionStorage.setItem(sessionFlag, '1');
+            } catch (_) {
+              // Ignore sessionStorage errors.
+            }
+          }
+          try {
+            window.sessionStorage.setItem(cacheKey, String(data.value));
+          } catch (_) {
+            // Ignore sessionStorage errors.
+          }
+          return data.value;
+        } catch (_) {
+          return null;
+        }
+      };
+
+      if (totalEl && totalCountEl) {
+        hitOrGet('visits', `abacus_hit_${ns}_visits`).then(revealTotal);
+      }
+
+      if (pageEl && pageCountEl) {
+        const slug = (window.location.pathname || 'home')
+          .replace(/^\/+|\/+$/g, '')
+          .replace(/\.html$/i, '')
+          .replace(/[^a-zA-Z0-9_-]+/g, '-') || 'home';
+        const pageKey = `page-${slug}`;
+        hitOrGet(pageKey, `abacus_hit_${ns}_${pageKey}`).then(revealPage);
+      }
+      return;
+    }
+
+    if (provider === 'goatcounter') {
+      const code = (SITE_CONFIG.goatCounterCode || '').trim().replace(/^https?:\/\//i, '').replace(/\.goatcounter\.com.*$/i, '').replace(/\/+$/, '');
+      if (!code) return;
+
+      const baseUrl = `https://${encodeURIComponent(code)}.goatcounter.com`;
+      if (!isLocal && !document.querySelector('script[data-goatcounter]')) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://gc.zgo.at/count.js';
+        script.setAttribute('data-goatcounter', `${baseUrl}/count`);
+        document.head.appendChild(script);
+      }
+
+      const CACHE_TTL = 5 * 60 * 1000;
+      const fetchGcCount = async (pathKey) => {
+        const cacheKey = `gc_count_${code}_${pathKey}`;
+        try {
+          const cached = window.sessionStorage.getItem(cacheKey);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && Date.now() - parsed.ts < CACHE_TTL && parsed.count) {
+              return parsed.count;
+            }
+          }
+        } catch (_) {
+          // Ignore sessionStorage errors.
+        }
+
+        const res = await fetch(`${baseUrl}/counter/${pathKey}.json`, { headers: { Accept: 'application/json' } });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const value = data && (data.count || data.count_unique);
+        if (!value) return null;
+        try {
+          window.sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), count: value }));
+        } catch (_) {
+          // Ignore sessionStorage errors.
+        }
+        return value;
+      };
+
+      if (totalEl && totalCountEl) {
+        fetchGcCount('TOTAL').then(revealTotal).catch(() => {});
+      }
+      if (pageEl && pageCountEl) {
+        const pagePath = encodeURIComponent(window.location.pathname || '/');
+        fetchGcCount(pagePath).then(revealPage).catch(() => {});
+      }
+    }
+  }
+
   // Bootstrap
   function init() {
     initThemeToggle();
@@ -828,6 +974,7 @@ const SITE_CONFIG = {
     initBackToTop();
     initFooterYear();
     initGitHubStats();
+    initVisitorCounter();
     initActiveToc();
   }
 
