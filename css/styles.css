@@ -3288,6 +3288,79 @@ hr {
   color: var(--text-secondary);
 }
 
+/* ==========================================================================
+   Toastmasters Expandable Role Details
+   ========================================================================== */
+
+.tm-details {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border);
+}
+
+.tm-details-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: color var(--t-fast);
+}
+
+.tm-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tm-details-summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.tm-details[open] .tm-details-summary::before {
+  content: "−";
+}
+
+.tm-details-summary:hover {
+  color: var(--accent-hover);
+}
+
+.tm-details-body {
+  margin-top: 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.dtm-callout-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+  background:
+    radial-gradient(ellipse 55% 120% at 95% 50%, var(--amber-soft), transparent 72%),
+    var(--surface);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius-lg);
+}
+
 @media print {
   :root,
   [data-theme="dark"],
