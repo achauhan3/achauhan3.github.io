@@ -33,6 +33,8 @@
   --accent-2: #38bdf8;
   --accent-2-soft: rgba(56, 189, 248, 0.12);
   --accent-2-border: rgba(56, 189, 248, 0.3);
+  --text-grad-start: #5eead4;
+  --text-grad-end: #7dd3fc;
   --amber: #fbbf24;
   --amber-soft: rgba(251, 191, 36, 0.12);
   --amber-border: rgba(251, 191, 36, 0.34);
@@ -95,6 +97,8 @@
   --accent-2: #0284c7;
   --accent-2-soft: rgba(2, 132, 199, 0.10);
   --accent-2-border: rgba(2, 132, 199, 0.28);
+  --text-grad-start: #0f766e;
+  --text-grad-end: #0369a1;
   --amber: #b45309;
   --amber-soft: rgba(217, 119, 6, 0.10);
   --amber-border: rgba(180, 83, 9, 0.30);
@@ -681,10 +685,17 @@ hr {
 }
 
 .text-gradient {
-  background: linear-gradient(125deg, var(--accent) 0%, var(--accent-2) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text-grad-start);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .text-gradient {
+    background: linear-gradient(125deg, var(--text-grad-start) 0%, var(--text-grad-end) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .hero-lead {
