@@ -63,6 +63,10 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
   --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.72);
+  --card-border: rgba(148, 163, 184, 0.18);
+  --card-highlight: rgba(255, 255, 255, 0.055);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--card-highlight);
+  --shadow-card-hover: 0 16px 36px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--accent-border), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --grid-dot: rgba(148, 163, 184, 0.12);
   --hero-glow-1: rgba(45, 212, 191, 0.14);
   --hero-glow-2: rgba(56, 189, 248, 0.08);
@@ -127,6 +131,10 @@
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 12px 28px -12px rgba(15, 23, 42, 0.12);
   --shadow-lg: 0 24px 50px -20px rgba(15, 23, 42, 0.18);
+  --card-border: rgba(15, 23, 42, 0.12);
+  --card-highlight: rgba(255, 255, 255, 0.9);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 14px 32px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px var(--accent-border);
   --grid-dot: rgba(15, 23, 42, 0.09);
   --hero-glow-1: rgba(13, 148, 136, 0.11);
   --hero-glow-2: rgba(2, 132, 199, 0.07);
@@ -910,32 +918,34 @@ hr {
 .card {
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
+  padding: 1.6rem 1.65rem;
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   min-width: 0;
   transition: border-color var(--t-base), background-color var(--t-base), transform var(--t-base), box-shadow var(--t-base);
 }
 
 .card-hover:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent-border);
   background-color: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .card-featured {
   position: relative;
   border-color: var(--accent-border);
   background:
-    linear-gradient(160deg, var(--accent-soft) 0%, transparent 48%),
+    linear-gradient(160deg, var(--accent-soft) 0%, transparent 52%),
     var(--surface);
+  box-shadow: var(--shadow-card), inset 0 2px 0 var(--accent);
 }
 
 .card-featured:hover {
   border-color: var(--accent);
+  box-shadow: var(--shadow-card-hover), inset 0 2px 0 var(--accent);
 }
 
 .card-header {
@@ -957,6 +967,13 @@ hr {
   border: 1px solid var(--accent-border);
   color: var(--accent);
   flex-shrink: 0;
+  transition: transform var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.card-hover:hover .card-icon,
+.social-card:hover .card-icon {
+  transform: scale(1.06);
+  border-color: var(--accent);
 }
 
 .card-icon svg {
@@ -990,7 +1007,7 @@ hr {
   justify-content: space-between;
   gap: 0.75rem;
   margin-top: auto;
-  padding-top: 1.25rem;
+  padding-top: 1.15rem;
   border-top: 1px solid var(--border);
 }
 
@@ -1014,10 +1031,18 @@ hr {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 1.25rem 1.35rem;
+  padding: 1.3rem 1.4rem;
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--t-base), transform var(--t-base), box-shadow var(--t-base);
+}
+
+.stat-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .stat-value {
@@ -1063,19 +1088,19 @@ hr {
   align-items: flex-start;
   gap: 0.85rem;
   height: 100%;
-  padding: 1.5rem;
+  padding: 1.6rem 1.65rem;
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   transition: border-color var(--t-base), transform var(--t-base), background-color var(--t-base), box-shadow var(--t-base);
 }
 
 .social-card:hover {
   border-color: var(--accent-border);
   background-color: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .social-card p {
@@ -2104,20 +2129,20 @@ hr {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1.5rem;
+  padding: 1.6rem 1.65rem;
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   height: 100%;
   transition: border-color var(--t-base), background-color var(--t-base), transform var(--t-base), box-shadow var(--t-base);
 }
 
 .edu-card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent-border);
   background-color: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .edu-degree {
@@ -2156,11 +2181,11 @@ hr {
   display: flex;
   align-items: flex-start;
   gap: 0.95rem;
-  padding: 1.25rem 1.35rem;
+  padding: 1.35rem 1.45rem;
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   height: 100%;
   min-width: 0;
   transition: border-color var(--t-base), background-color var(--t-base), transform var(--t-base), box-shadow var(--t-base);
@@ -2169,8 +2194,8 @@ hr {
 .cert-card:hover {
   border-color: var(--accent-border);
   background-color: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .cert-icon {
@@ -2184,6 +2209,12 @@ hr {
   border: 1px solid var(--accent-border);
   color: var(--accent);
   flex-shrink: 0;
+  transition: transform var(--t-fast), border-color var(--t-fast);
+}
+
+.cert-card:hover .cert-icon {
+  transform: scale(1.06);
+  border-color: var(--accent);
 }
 
 .cert-icon svg {
@@ -2217,21 +2248,21 @@ hr {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding: 1.4rem;
+  padding: 1.5rem 1.55rem;
   background:
     linear-gradient(155deg, var(--amber-soft) 0%, transparent 52%),
     var(--surface);
   border: 1px solid var(--amber-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   height: 100%;
   transition: border-color var(--t-base), transform var(--t-base), box-shadow var(--t-base);
 }
 
 .award-card:hover {
   border-color: var(--amber);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--amber-border);
 }
 
 .award-badge {
@@ -2271,12 +2302,12 @@ hr {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  padding: 1.4rem;
+  padding: 1.5rem 1.55rem;
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-top: 3px solid var(--amber);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   height: 100%;
   transition: border-color var(--t-base), background-color var(--t-base), transform var(--t-base), box-shadow var(--t-base);
 }
@@ -2285,8 +2316,8 @@ hr {
   border-color: var(--amber-border);
   border-top-color: var(--amber);
   background-color: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--amber-border);
 }
 
 .leadership-period {
@@ -2587,18 +2618,18 @@ hr {
   display: flex;
   flex-direction: column;
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   height: 100%;
   transition: border-color var(--t-base), transform var(--t-base), box-shadow var(--t-base);
 }
 
 .media-card:hover {
   border-color: var(--accent-border);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .media-thumb {
