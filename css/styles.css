@@ -2711,6 +2711,21 @@ hr {
   align-items: start;
 }
 
+.contact-split:has(.contact-form[hidden]) {
+  grid-template-columns: minmax(0, 680px);
+  justify-content: center;
+  text-align: center;
+}
+
+.contact-split:has(.contact-form[hidden]) .email-box {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.contact-split:has(.contact-form[hidden]) .hero-actions {
+  justify-content: center;
+}
+
 .email-box {
   display: flex;
   flex-wrap: wrap;
