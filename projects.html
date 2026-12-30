@@ -153,7 +153,7 @@
             <p class="section-subtitle">Selected open-source frameworks and bootcamp material curated for quality engineers.</p>
           </div>
           <span class="badge badge-muted" aria-live="polite">
-            Showing&nbsp;<span data-project-count>2</span>&nbsp;of 2 projects
+            Showing&nbsp;<span data-project-count>4</span>&nbsp;of 4 projects
           </span>
         </div>
 
@@ -161,6 +161,7 @@
         <div class="filter-bar">
           <div role="group" aria-label="Filter repositories by category" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
             <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">Python / AI</button>
             <button class="filter-btn" type="button" data-filter="java" aria-pressed="false">Java</button>
             <button class="filter-btn" type="button" data-filter="ui" aria-pressed="false">UI / Web</button>
             <button class="filter-btn" type="button" data-filter="api" aria-pressed="false">API</button>
@@ -173,7 +174,59 @@
 
         <!-- Project Grid -->
         <div class="grid grid-2">
-          <!-- 1. demoqa-automation-bootcamp (Flagship) -->
+          <!-- 1. ai-agent-builder (Flagship AI) -->
+          <article class="card card-hover card-featured project-card" data-category="ai ui api">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4"></path>
+                  <path d="m16.2 7.8 2.9-2.9"></path>
+                  <path d="M18 12h4"></path>
+                  <path d="m16.2 16.2 2.9 2.9"></path>
+                  <path d="M12 18v4"></path>
+                  <path d="m4.9 19.1 2.9-2.9"></path>
+                  <path d="M2 12h4"></path>
+                  <path d="m4.9 4.9 2.9 2.9"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:flex-end;">
+                <span class="badge badge-accent">Flagship</span>
+                <span class="badge badge-blue">Python</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/ai-agent-builder" target="_blank" rel="noopener noreferrer">ai-agent-builder</a>
+              </h3>
+              <p class="muted" style="font-size:0.82rem;margin-top:0.25rem;">Created Dec 2026 &middot; Local-First Research Agent Capstone (v1 + v2)</p>
+              <p class="card-body">
+                Personal productivity &amp; research AI agent built from scratch in Python with a multi-model local-first adapter (LM Studio default), free DuckDuckGo web search/fetch, SSE streaming web UI, SQLite memory &amp; notes, ChromaDB local file RAG, Planner &rarr; Researcher &rarr; Writer multi-agent orchestrator, tracing/evals CLI, LangGraph &amp; PydanticAI engine comparison, and an 11-chapter interactive HTML learning portal.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Python</li>
+              <li class="tag">LM Studio</li>
+              <li class="tag">ChromaDB RAG</li>
+              <li class="tag">SQLite Memory</li>
+              <li class="tag">Multi-Agent</li>
+              <li class="tag">LangGraph</li>
+              <li class="tag">PydanticAI</li>
+              <li class="tag">FastAPI / SSE</li>
+              <li class="tag">pytest</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/ai-agent-builder" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. demoqa-automation-bootcamp (Flagship QE) -->
           <article class="card card-hover card-featured project-card" data-category="java ui bdd api ci-cd">
             <div class="card-header">
               <div class="card-icon" aria-hidden="true">
@@ -205,7 +258,7 @@
             <ul class="tag-list" aria-label="Technologies used">
               <li class="tag">Java 17+</li>
               <li class="tag">Maven 3.8+</li>
-              <li class="tag">Selenium 4.27.0</li>
+              <li class="tag">Selenium 4</li>
               <li class="tag">TestNG 7.10.2</li>
               <li class="tag">Cucumber 7.20.1</li>
               <li class="tag">RestAssured 5.5.0</li>
@@ -232,8 +285,8 @@
             </div>
           </article>
 
-          <!-- 2. testautomationframework -->
-          <article class="card card-hover project-card" data-category="java ui bdd api">
+          <!-- 3. testautomationframework -->
+          <article class="card card-hover project-card" data-category="java ui bdd api ci-cd">
             <div class="card-header">
               <div class="card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -242,29 +295,74 @@
                   <polyline points="2 12 12 17 22 12"></polyline>
                 </svg>
               </div>
-              <span class="badge">Java</span>
+              <span class="badge">Java 17 LTS</span>
             </div>
             <div>
               <h3 class="card-title">
                 <a href="https://github.com/achauhan3/testautomationframework" target="_blank" rel="noopener noreferrer">testautomationframework</a>
               </h3>
+              <p class="muted" style="font-size:0.82rem;margin-top:0.25rem;">Refactored Dec 2026 &middot; Layered UI &amp; API Framework</p>
               <p class="card-body">
-                Modular Java automation framework combining Selenium WebDriver, TestNG 7.8,
-                Cucumber 7.13, RestAssured 5.3, WebDriverManager, and the Maven Surefire plugin
-                for unified UI and API test execution.
+                Standardized layered UI &amp; API test automation framework using Java 17 LTS,
+                Selenium 4.25.0 (built-in Selenium Manager, zero driver binaries), parallel-safe
+                <code>ThreadLocal&lt;WebDriver&gt;</code>, Cucumber 7.18.1 with PicoContainer DI,
+                TestNG 7.10.2, REST-assured 5.5.0, Jackson 2.17.2 POJOs, and GitHub Actions CI.
               </p>
             </div>
             <ul class="tag-list" aria-label="Technologies used">
-              <li class="tag">Java</li>
-              <li class="tag">Selenium WebDriver</li>
-              <li class="tag">TestNG 7.8</li>
-              <li class="tag">Cucumber 7.13</li>
-              <li class="tag">RestAssured 5.3</li>
-              <li class="tag">WebDriverManager</li>
-              <li class="tag">Maven Surefire</li>
+              <li class="tag">Java 17 LTS</li>
+              <li class="tag">Maven 3.9+</li>
+              <li class="tag">Selenium 4.25.0</li>
+              <li class="tag">TestNG 7.10.2</li>
+              <li class="tag">Cucumber 7.18.1</li>
+              <li class="tag">PicoContainer DI</li>
+              <li class="tag">REST-assured 5.5.0</li>
+              <li class="tag">Jackson 2.17.2</li>
+              <li class="tag">GitHub Actions</li>
             </ul>
             <div class="card-footer">
               <a class="inline-link" href="https://github.com/achauhan3/testautomationframework" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. JavaBasics -->
+          <article class="card card-hover project-card" data-category="java">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+              </div>
+              <span class="badge">Java 21 LTS</span>
+            </div>
+            <div>
+              <h3 class="card-title">
+                <a href="https://github.com/achauhan3/JavaBasics" target="_blank" rel="noopener noreferrer">JavaBasics</a>
+              </h3>
+              <p class="muted" style="font-size:0.82rem;margin-top:0.25rem;">Updated Dec 2026 &middot; 10-Day Interactive Course</p>
+              <p class="card-body">
+                Hands-on 10-day Core Java 21 LTS course with runnable demos, visual HTML slide decks,
+                30 progressive practice exercises, and a quick-reference cheat sheet covering OOP,
+                Collections, Generics, Streams, Exceptions, Concurrency, <code>record</code>,
+                <code>sealed</code> classes, pattern matching, and virtual threads.
+              </p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Java 21 LTS</li>
+              <li class="tag">10-Day Roadmap</li>
+              <li class="tag">30 Exercises</li>
+              <li class="tag">HTML Slide Decks</li>
+              <li class="tag">OOP &amp; Streams</li>
+              <li class="tag">Virtual Threads</li>
+            </ul>
+            <div class="card-footer">
+              <a class="inline-link" href="https://github.com/achauhan3/JavaBasics" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;">
                 <span>View on GitHub</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 7h10v10"></path>
@@ -622,8 +720,10 @@
         <div>
           <h3 class="footer-heading">Featured Repos</h3>
           <ul class="footer-links">
+            <li><a href="https://github.com/achauhan3/ai-agent-builder" target="_blank" rel="noopener noreferrer">ai-agent-builder</a></li>
             <li><a href="https://github.com/achauhan3/demoqa-automation-bootcamp" target="_blank" rel="noopener noreferrer">demoqa-automation-bootcamp</a></li>
             <li><a href="https://github.com/achauhan3/testautomationframework" target="_blank" rel="noopener noreferrer">testautomationframework</a></li>
+            <li><a href="https://github.com/achauhan3/JavaBasics" target="_blank" rel="noopener noreferrer">JavaBasics</a></li>
           </ul>
         </div>
 
